@@ -15,12 +15,16 @@ class WeatherRepository @Inject constructor(
     suspend fun getCurrentWeather(cityName: String): Result<WeatherResponse> {
         return withContext(Dispatchers.IO) {
             try {
+                android.util.Log.d("WeatherRepository", "API Key: ${BuildConfig.OPENWEATHER_API_KEY}")
+                android.util.Log.d("WeatherRepository", "Searching weather for: $cityName")
+                
                 val response = weatherApi.getCurrentWeather(
                     cityName = cityName,
                     apiKey = BuildConfig.OPENWEATHER_API_KEY
                 )
                 Result.success(response)
             } catch (e: Exception) {
+                android.util.Log.e("WeatherRepository", "Error: ${e.message}", e)
                 Result.failure(e)
             }
         }

@@ -20,7 +20,8 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         
         // API Key configuration
-        val openWeatherKey = project.findProperty("OPENWEATHER_API_KEY") ?: ""
+        val openWeatherKey = project.findProperty("OPENWEATHER_API_KEY") ?: "04e3a5877c313e1c49db935cbe720826"
+        println("DEBUG: API Key from properties: '$openWeatherKey'")
         buildConfigField("String", "OPENWEATHER_API_KEY", "\"${openWeatherKey}\"")
     }
 
