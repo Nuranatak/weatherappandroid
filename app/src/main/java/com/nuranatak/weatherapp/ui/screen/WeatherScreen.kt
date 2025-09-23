@@ -183,14 +183,6 @@ fun WeatherScreen(
 
         // Weather Result
         when {
-            uiState.isLoading -> {
-                Box(
-                    modifier = Modifier.fillMaxWidth(),
-                    contentAlignment = Alignment.Center
-                ) {
-                    CircularProgressIndicator()
-                }
-            }
             uiState.error != null -> {
                 Card(
                     modifier = Modifier.fillMaxWidth(),
