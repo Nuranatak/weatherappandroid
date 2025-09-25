@@ -12,12 +12,15 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nuranatak.weatherapp.data.model.CountryCityData
+import com.nuranatak.weatherapp.ui.components.ThemeSwitch
 import com.nuranatak.weatherapp.ui.viewmodel.WeatherViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun WeatherScreen(
     modifier: Modifier = Modifier,
+    isDarkMode: Boolean = false,
+    onThemeToggle: () -> Unit = {},
     viewModel: WeatherViewModel = hiltViewModel()
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -35,7 +38,16 @@ fun WeatherScreen(
         Text(
             text = "Weather App",
             style = MaterialTheme.typography.headlineMedium,
-            modifier = Modifier.padding(bottom = 32.dp)
+            modifier = Modifier.padding(bottom = 16.dp)
+        )
+        
+        // Theme Switch
+        ThemeSwitch(
+            isDarkMode = isDarkMode,
+            onThemeToggle = onThemeToggle,
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(bottom = 16.dp)
         )
 
         // Country Selection
@@ -140,24 +152,24 @@ fun WeatherScreen(
                     .padding(bottom = 16.dp)
             ) {
                 items(CountryCityData.getCitiesByCountry(selectedCountry!!.code)) { city ->
-                    Card(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(vertical = 2.dp),
-                        onClick = {
-                            selectedCity = city
-                            showCityDropdown = false
+                            Card(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(vertical = 2.dp),
+                                onClick = {
+                                    selectedCity = city
+                                    showCityDropdown = false
+                                }
+                            ) {
+                                Text(
+                                    text = city.name,
+                                    modifier = Modifier.padding(16.dp),
+                                    style = MaterialTheme.typography.bodyMedium
+                                )
+                            }
                         }
-                    ) {
-                        Text(
-                            text = city.name,
-                            modifier = Modifier.padding(16.dp),
-                            style = MaterialTheme.typography.bodyMedium
-                        )
                     }
                 }
-            }
-        }
 
         // Search Button
         Button(
